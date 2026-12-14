@@ -150,6 +150,20 @@ Estructura del resultado:
 
 ---
 
+## Desarrollo con Docker
+
+La imagen oficial de Playwright ya incluye Chromium y sus dependencias del sistema.
+
+```bash
+# La primera vez instala las dependencias npm y ejecuta el rastreo
+docker compose run --rm app node scripts/run.js
+
+# Otros comandos puntuales
+docker compose run --rm app node scripts/auth.js
+```
+
+No hay un servicio permanente: son scripts que terminan al finalizar y escriben sus resultados en el bind mount del repositorio. Si un flujo exige abrir un navegador interactivo para autenticarte, ejecútalo en el host.
+
 ## Contribución
 
 Las contribuciones son bienvenidas. Para cambios grandes, por favor abre un issue primero.
